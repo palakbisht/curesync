@@ -1,0 +1,42 @@
+{
+  "info": {
+    "_postman_id": "curesync-mongodb-mongoose-multer-2026",
+    "name": "CureSync - MongoDB, Mongoose & Multer API",
+    "description": "Evaluation collection: health, Mongoose CRUD, populate-ready relationships, and Multer file upload. Set patientId and doctorId collection variables from create responses before creating an appointment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key":"baseUrl","value":"http://localhost:3000"},
+    {"key":"patientId","value":"PASTE_PATIENT_OBJECT_ID"},
+    {"key":"doctorId","value":"PASTE_DOCTOR_OBJECT_ID"},
+    {"key":"recordId","value":"PASTE_RECORD_OBJECT_ID"}
+  ],
+  "item": [
+    {"name":"Health Check","request":{"method":"GET","header":[],"url":"{{baseUrl}}/api/health"}},
+    {"name":"Patients","item":[
+      {"name":"Create Patient","event":[{"listen":"test","script":{"exec":["if (pm.response.code === 201) { pm.collectionVariables.set('patientId', pm.response.json()._id); }"]}}],"request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav@example.com\",\n  \"phone\": \"9876543210\",\n  \"age\": 28,\n  \"gender\": \"Male\",\n  \"bloodGroup\": \"B+\"\n}"},"url":"{{baseUrl}}/api/patients"}},
+      {"name":"Get All Patients","request":{"method":"GET","url":"{{baseUrl}}/api/patients"}},
+      {"name":"Get Patient by ID","request":{"method":"GET","url":"{{baseUrl}}/api/patients/{{patientId}}"}},
+      {"name":"Update Patient","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"phone\": \"9999999999\"\n}"},"url":"{{baseUrl}}/api/patients/{{patientId}}"}},
+      {"name":"Delete Patient","request":{"method":"DELETE","url":"{{baseUrl}}/api/patients/{{patientId}}"}}
+    ]},
+    {"name":"Doctors","item":[
+      {"name":"Create Doctor","event":[{"listen":"test","script":{"exec":["if (pm.response.code === 201) { pm.collectionVariables.set('doctorId', pm.response.json()._id); }"]}}],"request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Dr Meera Singh\",\n  \"email\": \"meera@example.com\",\n  \"specialization\": \"Cardiology\",\n  \"department\": \"Cardiology\"\n}"},"url":"{{baseUrl}}/api/doctors"}},
+      {"name":"Get All Doctors","request":{"method":"GET","url":"{{baseUrl}}/api/doctors"}}
+    ]},
+    {"name":"Appointments & Populate","item":[
+      {"name":"Create Appointment","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"patient\": \"{{patientId}}\",\n  \"doctor\": \"{{doctorId}}\",\n  \"appointmentDate\": \"2026-12-01T10:30:00.000Z\",\n  \"reason\": \"Routine check-up\",\n  \"status\": \"Scheduled\"\n}"},"url":"{{baseUrl}}/api/appointments"}},
+      {"name":"Get Appointments (populated patient + doctor)","request":{"method":"GET","url":"{{baseUrl}}/api/appointments"}}
+    ]},
+    {"name":"Other CRUD Resources","item":[
+      {"name":"Create Bed","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"bedNumber\": \"G-101\",\n  \"ward\": \"General Ward\",\n  \"type\": \"General\",\n  \"status\": \"Available\"\n}"},"url":"{{baseUrl}}/api/beds"}},
+      {"name":"Create Billing Record","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"patient\": \"{{patientId}}\",\n  \"invoiceNumber\": \"INV-1001\",\n  \"amount\": 1500,\n  \"paidAmount\": 0,\n  \"status\": \"Pending\"\n}"},"url":"{{baseUrl}}/api/billing"}},
+      {"name":"Get Billing (populated patient)","request":{"method":"GET","url":"{{baseUrl}}/api/billing"}},
+      {"name":"Create Staff","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Riya Verma\",\n  \"role\": \"Nurse\",\n  \"department\": \"Emergency\",\n  \"shift\": \"Morning\"\n}"},"url":"{{baseUrl}}/api/staff"}}
+    ]},
+    {"name":"Multer File Upload","item":[
+      {"name":"Upload Patient Document (form-data)","request":{"method":"POST","body":{"mode":"formdata","formdata":[{"key":"file","type":"file","src":[]},{"key":"patientId","value":"{{patientId}}","type":"text","disabled":true},{"key":"category","value":"Lab report","type":"text"}]},"url":"{{baseUrl}}/api/uploads"}},
+      {"name":"List Uploaded Files","request":{"method":"GET","url":"{{baseUrl}}/api/uploads"}}
+    ]}
+  ]
+}
