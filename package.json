@@ -1,0 +1,24 @@
+{
+  "name": "curesync-hospital-management",
+  "version": "2.0.0",
+  "private": true,
+  "description": "CureSync with MongoDB, Mongoose CRUD and Multer uploads",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate:sqlite": "node migrate-sqlite.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.12.1",
+    "multer": "^1.4.5-lts.2",
+    "mongodb": "^6.17.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
