@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CureSync – Now Serving</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0e1330;color:#fff;font-family:"Inter","Segoe UI",Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 36px;border-bottom:1px solid #26305f;gap:16px;flex-wrap:wrap}
+.logo{font:800 26px "Montserrat",sans-serif;margin:0}
+.clock{font:700 26px "Montserrat",sans-serif;color:#9fb0ff}
+h2.title{font:800 clamp(26px,4vw,40px) "Montserrat",sans-serif;text-align:center;margin:30px 0 4px}
+.sub{text-align:center;color:#9aa0cc;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;max-width:1300px;margin:0 auto;padding:0 28px 40px}
+.card{background:#161d45;border:1px solid #26305f;border-radius:22px;padding:26px;text-align:center}
+.card h3{margin:0;font:700 22px "Montserrat",sans-serif}
+.card .sp{color:#9aa0cc;margin:2px 0 18px}
+.lab{font-size:13px;color:#9aa0cc;letter-spacing:.4px}
+.now{font:800 clamp(54px,8vw,84px)/1.05 "Montserrat",sans-serif;color:#5fd49b;margin:4px 0 14px}
+.now.none{color:#4a527f}
+.next{font:700 26px "Montserrat",sans-serif;color:#cfd5ff}
+.meta{display:flex;justify-content:space-around;margin-top:20px;padding-top:16px;border-top:1px solid #26305f;color:#b9bfe8;font-size:14px}
+.meta b{display:block;color:#fff;font-size:20px}
+.flash{animation:fl 1.2s ease-out}
+@keyframes fl{0%{background:#2c3a8a}100%{background:#161d45}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+footer{text-align:center;color:#7d84b6;font-size:13px;padding:0 20px 24px}
+button{font:inherit;background:#26305f;color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1 class="logo">✚ CureSync</h1><div class="clock" id="clock"></div><button id="fs" type="button">Full screen</button></header>
+<h2 class="title">Now Serving</h2>
+<p class="sub">Please go to the doctor when your token is called.</p>
+<div class="grid" id="grid"></div>
+<footer id="upd">Updates automatically</footer>
+<script src="db.js"></script>
+<script src="queue.js"></script>
+<script>
+(function () {
+    var Q = window.CureSyncQueue, AVG = 10;
+    var BASE = [
+        { n: "Dr. Ananya Sharma", s: "Cardiology" },
+        { n: "Dr. Rahul Mehta", s: "Orthopaedics" },
+        { n: "Dr. Priya Kapoor", s: "Paediatrics" }
+    ];
+    var last = {};
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+    function render() {
+        var docs = BASE.slice();
+        Q.loadAppointments().forEach(function (a) {
+            var known = docs.some(function (d) { return Q.normalizeDoctorName(d.n) === Q.normalizeDoctorName(a.doctor); });
+            if (!known) { docs.push({ n: a.doctor, s: "" }); }
+        });
+        var html = docs.map(function (d) {
+            var q = Q.getDoctorQueue(d.n), cur = q[0], nxt = q[1];
+            var changed = last[d.n] !== undefined && last[d.n] !== (cur ? cur.token : "");
+            last[d.n] = cur ? cur.token : "";
+            return '<div class="card' + (changed ? ' flash' : '') + '"><h3>' + esc(d.n) + '</h3><div class="sp">' + esc(d.s || "Consultation") + '</div>' +
+                '<div class="lab">NOW SERVING</div><div class="now' + (cur ? '' : ' none') + '">' + (cur ? esc(cur.token) : '--') + '</div>' +
+                '<div class="lab">NEXT</div><div class="next">' + (nxt ? esc(nxt.token) : '--') + '</div>' +
+                '<div class="meta"><div><b>' + Math.max(q.length - 1, 0) + '</b>waiting</div><div><b>' + (q.length * AVG) + ' min</b>est. wait for a new booking</div></div></div>';
+        }).join("");
+        document.getElementById("grid").innerHTML = html;
+        document.getElementById("upd").textContent = "Updated " + new Date().toLocaleTimeString();
+    }
+    function tick() { document.getElementById("clock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+    render(); tick();
+    setInterval(render, 3000); setInterval(tick, 1000);
+    window.addEventListener("storage", render);
+    document.getElementById("fs").onclick = function () {
+        if (document.fullscreenElement) { document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); }
+    };
+})();
+</script>
+</body>
+</html>
