@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Page</title>
+
+    <link rel="stylesheet" href="patient.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body data-allow="patient,admin,receptionist">
+
+    <!-- ================================================= -->
+    <!-- SIDEBAR -->
+    <!-- ================================================= -->
+
+    <div class="sidepanel">
+
+        <h1 class="logo">✚ CureSync</h1>
+
+        <!-- HOME -->
+        <a href="dashboard.html" class="nav-items">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+
+        <!-- PATIENT - ACTIVE -->
+        <a href="patient.html" class="nav-items active">
+            <i class="fa-solid fa-users"></i>
+            <span>Patient</span>
+        </a>
+
+        <!-- DOCTOR -->
+        <a href="doctor.html" class="nav-items">
+            <i class="fa-solid fa-stethoscope"></i>
+            <span>Doctor</span>
+        </a>
+
+        <!-- BILLING -->
+        <a href="billing.html" class="nav-items">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            <span>Billing</span>
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- MAIN PANEL -->
+    <!-- ================================================= -->
+
+    <div class="panel">
+
+        <!-- HEADER -->
+
+        <div class="hero-banner">
+
+            <div class="hero-text">
+
+                <div class="greeting">
+                    <h3>Hello! Admin <span class="wave">👋</span></h3>
+                </div>
+
+                <p class="hero-subtitle">Welcome back! Here's your health overview.</p>
+
+            </div>
+
+
+            <!-- ICONS + PROFILE -->
+
+            <div class="hero-icons">
+
+                <span class="icon-badge">
+                    <i class="fa-solid fa-bell notification"
+                        id="notification">
+                    </i>
+                    <span class="dot"></span>
+                </span>
+
+                <span class="icon-badge">
+                    <i class="fa-regular fa-envelope notification"
+                        id="Message">
+                    </i>
+                    <span class="dot"></span>
+                </span>
+
+
+                <!-- PROFILE -->
+
+                <div class="profile">
+
+                    <img src="admin.webp"
+                        id="Admin"
+                        width="46"
+                        height="46">
+
+                    <div id="admin">
+
+                        <strong>Admin</strong>
+
+                        <small>Super Admin</small>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- APPOINTMENT PROGRESS -->
+    <!-- ================================================= -->
+
+    <div class="appointment">
+
+        <div class="progressbar">
+
+            <h3>Appointment Progress</h3>
+
+
+            <!-- STEP 1 -->
+
+            <div class="step upcoming" id="AppBooked">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                <strong>
+                    1. Appointment<br>
+                    Booked
+                </strong>
+
+                <small>
+                    Upcoming
+                </small>
+
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="step upcoming" id="InConsultation">
+
+                <i class="fa-solid fa-user"></i>
+
+                <strong>
+                    2. In<br>
+                    Consultation
+                </strong>
+
+                <small>
+                    Upcoming
+                </small>
+
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="step upcoming" id="FollowUp">
+
+                <i class="fa-solid fa-clipboard-check"></i>
+
+                <strong>
+                    3. Follow<br>
+                    Up
+                </strong>
+
+                <small>
+                    Upcoming
+                </small>
+
+            </div>
+
+
+            <!-- STEP 4 -->
+
+            <div class="step upcoming" id="ConsultationCompleted">
+
+                <i class="fa-regular fa-clipboard"></i>
+
+                <strong>
+                    4. Consultation<br>
+                    Completed
+                </strong>
+
+                <small>
+                    Upcoming
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- QUICK ACTION CARDS -->
+    <!-- ================================================= -->
+
+    <div class="quick-action">
+
+
+        <!-- BOOK APPOINTMENT -->
+
+        <a href="#"
+            class="action-card"
+            id="bookAppointment">
+
+            <i class="fa-regular fa-calendar-check"></i>
+
+            <div>
+
+                <strong>
+                    Book Appointment
+                </strong>
+
+                <p>
+                    Schedule your next appointment
+                </p>
+
+            </div>
+
+            <span>→</span>
+
+        </a>
+
+
+        <!-- PRESCRIPTION -->
+
+        <a href="#" class="action-card" id="myPrescriptionCard">
+
+            <i class="fa-solid fa-file-prescription"></i>
+
+            <div>
+
+                <strong>
+                    My prescription
+                </strong>
+
+                <small>
+                    View your prescription!
+                </small>
+
+            </div>
+
+            <span>→</span>
+
+        </a>
+
+
+        <!-- TEST REPORTS -->
+
+        <a class="action-card coming-soon" aria-disabled="true" title="Coming soon">
+
+            <i class="fa-solid fa-flask"></i>
+
+            <div>
+
+                <strong>
+                    Test Reports
+                    <em class="soon-badge">Coming soon</em>
+                </strong>
+
+                <p>
+                    Lab reports will appear here
+                </p>
+
+            </div>
+
+            <span>→</span>
+
+        </a>
+
+
+        <!-- MESSAGES -->
+
+        <a class="action-card coming-soon" aria-disabled="true" title="Coming soon">
+
+            <i class="fa-solid fa-comments"></i>
+
+            <div>
+
+                <strong>
+                    Messages
+                    <em class="soon-badge">Coming soon</em>
+                </strong>
+
+                <p>
+                    Messaging your doctor is not available yet
+                </p>
+
+            </div>
+
+            <span>→</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- UPCOMING APPOINTMENT -->
+    <!-- ================================================= -->
+
+    <div class="Schedule" id="scheduleCard">
+
+        <!-- Filled dynamically by patient.js based on the logged-in
+             patient's actual appointment. Never hardcoded. -->
+
+        <i class="fa-solid fa-calendar-day"></i>
+
+        <small>
+            No upcoming appointment
+        </small>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- PATIENT INFORMATION -->
+    <!-- ================================================= -->
+
+    <div class="patientdown">
+
+
+        <!-- RECENT PRESCRIPTIONS -->
+
+        <div class="oldprescript">
+
+            <div class="card-head">
+                <strong>
+                    Recent Prescriptions
+                </strong>
+
+                <a href="#" class="view-all" id="viewAllRx">View All</a>
+            </div>
+
+            <div id="rxList"></div>
+
+        </div>
+
+
+        <!-- MEDICAL RECORDS -->
+
+        <div class="medicalhistory">
+
+            <div class="card-head">
+
+                <strong>
+                    Medical Records
+                </strong>
+
+                <button type="button" class="edit-records-btn" id="editMedicalBtn">
+                    <i class="fa-solid fa-pen"></i>
+                    Edit
+                </button>
+
+            </div>
+
+
+            <!-- ALLERGIES -->
+
+            <div class="medical-row">
+
+                <i class="fa-solid fa-notes-medical"></i>
+
+                <strong>
+                    Allergies
+                </strong>
+
+                <small id="allergiesValue">
+                    No known allergies
+                </small>
+
+            </div>
+
+
+            <!-- BLOOD GROUP -->
+
+            <div class="medical-row">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <strong>
+                    Blood Group
+                </strong>
+
+                <small id="bloodGroupValue">
+                    O+
+                </small>
+
+            </div>
+
+
+            <!-- HEIGHT -->
+
+            <div class="medical-row">
+
+                <i class="fa-solid fa-ruler-vertical"></i>
+
+                <strong>
+                    Height
+                </strong>
+
+                <small id="heightValue">
+                    165 cm
+                </small>
+
+            </div>
+
+
+            <!-- WEIGHT -->
+
+            <div class="medical-row">
+
+                <i class="fa-solid fa-weight-scale"></i>
+
+                <strong>
+                    Weight
+                </strong>
+
+                <small id="weightValue">
+                    58 kg
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- APPOINTMENT MODAL -->
+    <!-- ================================================= -->
+
+    <div class="appointment-modal"
+        id="appointmentModal">
+
+        <div class="appointment-box">
+
+
+            <!-- CLOSE BUTTON -->
+
+            <button
+                type="button"
+                class="close-btn"
+                id="closeAppointment">
+
+                &times;
+
+            </button>
+
+
+            <h2 id="appointmentModalTitle">
+                Book Appointment
+            </h2>
+
+
+            <!-- FORM -->
+
+            <form id="appointmentForm" novalidate>
+
+
+                <!-- PATIENT NAME -->
+
+                <input
+                    type="text"
+                    id="patientName"
+                    placeholder="Patient Name">
+
+
+                <!-- AGE -->
+
+                <input
+                    type="number"
+                    id="patientAge"
+                    placeholder="Age">
+
+
+                <!-- DOCTOR -->
+
+                <select id="appointmentDoctor">
+
+                    <option value="">
+                        Select Doctor
+                    </option>
+
+                </select>
+
+
+                <small id="availHint" class="avail-hint"></small>
+
+                <!-- DATE -->
+
+                <input
+                    type="date"
+                    id="appointmentDate">
+
+
+                <!-- TIME -->
+
+                <input
+                    type="time"
+                    id="appointmentTime">
+
+
+                <!-- REASON FOR VISIT -->
+
+                <input
+                    type="text"
+                    id="appointmentReason"
+                    maxlength="80"
+                    placeholder="Reason for visit (e.g. fever, skin allergy)">
+
+                <!-- ERROR -->
+
+                <p id="appointmentError"></p>
+
+
+                <!-- BOOK BUTTON -->
+
+                <button
+                    type="submit"
+                    class="book-btn"
+                    id="appointmentSubmitBtn">
+
+                    Book Appointment
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================================= -->
+
+    <script src="db.js"></script>
+<script src="auth.js"></script>
+<script src="user.js"></script>
+
+    <script src="queue.js"></script>
+
+    <script src="rx.js"></script>
+
+    <script src="patient.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="smart.js"></script>
+
+
+</body>
+</html>
