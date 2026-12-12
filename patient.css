@@ -1,0 +1,1434 @@
+/* =========================================================
+   CURESYNC — PATIENT PAGE
+   Shares the same token system as the dashboard.
+========================================================= */
+
+:root {
+    --brand-900: #0e1330;
+    --brand-800: #161d45;
+    --brand-700: #29348f;
+    --brand-500: #4759f5;
+    --brand-400: #5b6cf8;
+    --brand-100: #e4e7fd;
+    --brand-50:  #f2f3fe;
+
+    --pulse: #ff7a59;
+    --pulse-100: #ffe6dd;
+
+    --acc-blue: #4759f5;
+    --acc-blue-bg: #e5e8fd;
+    --acc-green: #1fa876;
+    --acc-green-bg: #dcf6ea;
+    --acc-purple: #8b5cf6;
+    --acc-purple-bg: #ece3fd;
+    --acc-orange: #f2994a;
+    --acc-orange-bg: #fdead9;
+
+    --ink: #14163a;
+    --ink-soft: #565a7d;
+    --muted: #8a8db3;
+    --border: #e7e8f5;
+    --border-soft: #eef0fa;
+    --surface: #ffffff;
+    --bg: #f5f6fc;
+
+    --success: #1fa876;
+    --warning: #ef9d1f;
+    --danger: #e0524f;
+
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 18px;
+    --r-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(20, 22, 58, 0.04), 0 1px 3px rgba(20, 22, 58, 0.04);
+    --shadow-md: 0 10px 24px rgba(20, 22, 58, 0.07);
+    --shadow-lg: 0 24px 60px rgba(20, 22, 58, 0.18);
+
+    --font-display: "Sora", "Segoe UI", Arial, sans-serif;
+    --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-body);
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, strong {
+    font-family: var(--font-display);
+}
+
+:focus-visible {
+    outline: 2px solid var(--brand-400);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+
+   /* SIDEBAR */
+
+
+.sidepanel {
+    width: 250px;
+    min-height: 100vh;
+
+    background: var(--brand-900);
+
+    padding: 30px 18px;
+
+    flex-shrink: 0;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    z-index: 100;
+}
+
+
+/* ================= LOGO ================= */
+
+.logo {
+    color: white;
+
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+
+    margin: 4px 0 36px 12px;
+}
+
+
+/* ================= SIDEBAR LINKS ================= */
+
+.sidepanel a {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+    height: 48px;
+
+    padding: 12px 15px;
+
+    margin: 4px 0;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    border-radius: var(--r-md);
+
+    transition: background-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+
+/* ================= ICONS ================= */
+
+.nav-items i {
+    width: 22px;
+
+    text-align: center;
+
+    font-size: 16px;
+
+    color: inherit;
+}
+
+
+/* ================= HOVER ================= */
+
+.sidepanel a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateX(2px);
+}
+
+.sidepanel a:hover i {
+    color: white;
+}
+
+
+/* ================= ACTIVE HOME ================= */
+
+.sidepanel a.active {
+    background-color: var(--brand-500);
+    color: white;
+    font-weight: 650;
+    box-shadow: 0 8px 18px rgba(71, 89, 245, 0.35);
+}
+
+.sidepanel a.active i {
+    color: white;
+}
+
+.sidepanel a.active:hover {
+    transform: none;
+}
+
+
+/* =========================================================
+   MAIN TOP PANEL
+========================================================= */
+
+.panel {
+    margin-left: 250px;
+
+    padding: 25px 35px 10px;
+}
+
+
+/* =========================================================
+   HERO BANNER
+========================================================= */
+
+.hero-banner {
+    min-height: 150px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 30px 34px;
+
+    border-radius: var(--r-lg);
+
+    background: linear-gradient(115deg, #5b4de0 0%, #9256e0 45%, #e0499e 100%);
+
+    box-shadow: 0 18px 40px rgba(107, 60, 190, 0.28);
+
+    color: white;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+.hero-subtitle {
+    font-size: 13.5px;
+
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.wave {
+    display: inline-block;
+    animation: wave 1.8s var(--ease) infinite;
+    transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    10% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    30% { transform: rotate(14deg); }
+    40% { transform: rotate(-4deg); }
+}
+
+
+/* =========================================================
+   GREETING
+========================================================= */
+
+.greeting {
+    display: flex;
+    align-items: center;
+}
+
+.greeting h3 {
+    font-size: 25px;
+    font-weight: 700;
+
+    color: white;
+}
+
+
+/* =========================================================
+   NOTIFICATIONS
+========================================================= */
+
+.hero-icons {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    flex-shrink: 0;
+}
+
+.icon-badge {
+    position: relative;
+
+    display: inline-flex;
+}
+
+.notification {
+    font-size: 18px;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: transform 0.15s var(--ease), opacity 0.15s var(--ease);
+}
+
+.notification:hover {
+    transform: translateY(-1px);
+    opacity: 0.85;
+}
+
+.icon-badge .dot {
+    position: absolute;
+
+    top: -3px;
+    right: -4px;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #ff4d6d;
+
+    border: 1.5px solid #c245a8;
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    cursor: pointer;
+    padding: 4px 12px 4px 4px;
+    border-radius: var(--r-pill);
+
+    background: rgba(255, 255, 255, 0.16);
+
+    transition: background-color 0.15s var(--ease);
+}
+
+.profile:hover {
+    background-color: rgba(255, 255, 255, 0.26);
+}
+
+.profile img {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+#admin {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+#admin strong {
+    font-size: 13px;
+    font-weight: 650;
+
+    color: white;
+}
+
+#admin small {
+    font-size: 11px;
+
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.profile > i {
+    margin-left: 2px;
+
+    font-size: 10px;
+
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* =========================================================
+   APPOINTMENT SECTION
+========================================================= */
+
+.appointment {
+    margin-left: 250px;
+
+    padding: 5px 35px 20px;
+}
+
+
+/* Progress card */
+
+.progressbar {
+    position: relative;
+
+    width: 100%;
+    min-height: 265px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border-soft);
+
+    border-radius: var(--r-lg);
+
+    padding: 30px;
+
+    box-shadow: var(--shadow-sm);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+
+/* Title */
+
+.progressbar h3 {
+    position: absolute;
+
+    top: 26px;
+    left: 30px;
+
+    font-size: 17px;
+
+    font-weight: 650;
+
+    color: var(--ink);
+}
+
+
+/* =========================================================
+   APPOINTMENT STEPS
+========================================================= */
+
+.step {
+    position: relative;
+
+    width: 18%;
+
+    margin-top: 52px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* Circle */
+
+.step i {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+
+    position: relative;
+
+    z-index: 2;
+
+    background: var(--bg);
+
+    color: var(--muted);
+
+    transition: 0.25s var(--ease);
+}
+
+
+/* Connecting line */
+
+.step:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    top: 29px;
+    left: calc(50% + 29px);
+
+    width: calc(100% + 10px);
+
+    height: 3px;
+
+    background: var(--border);
+
+    z-index: 1;
+}
+
+
+/* Completed */
+
+.step.completed i {
+    background: var(--success);
+    color: white;
+    box-shadow: 0 0 0 6px rgba(31, 168, 118, 0.14);
+}
+
+.step.completed::after {
+    background: var(--success);
+}
+
+
+/* Active */
+
+.step.active i {
+    background: var(--brand-500);
+    color: white;
+
+    box-shadow: 0 0 0 6px var(--brand-100);
+}
+
+.step.active::after {
+    background: linear-gradient(
+        to right,
+        var(--brand-500) 0%,
+        var(--border) 45%
+    );
+}
+
+
+/* Upcoming */
+
+.step.upcoming i {
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+
+/* Step text */
+
+.step strong {
+    margin-top: 14px;
+
+    font-size: 12.5px;
+    font-weight: 650;
+
+    line-height: 18px;
+
+    color: var(--ink);
+
+    min-height: 38px;
+}
+
+
+/* Status */
+
+.step small {
+    margin-top: 8px;
+
+    font-size: 11px;
+
+    color: var(--muted);
+}
+
+.step.completed small {
+    color: var(--success);
+    font-weight: 650;
+}
+
+.step.active small {
+    color: var(--brand-500);
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   QUICK ACTIONS
+========================================================= */
+
+.quick-action {
+    margin-left: 250px;
+
+    padding: 0 35px 20px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+
+/* Cards */
+
+.action-card {
+    height: 140px;
+
+    padding: 20px;
+
+    border-radius: var(--r-lg);
+
+    text-decoration: none;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    border: 1px solid transparent;
+
+    transition: 0.22s var(--ease);
+}
+
+
+/* Backgrounds */
+
+.action-card:nth-child(1) {
+    background: linear-gradient(135deg, #4f7cff 0%, #2f5bff 100%);
+}
+
+.action-card:nth-child(2) {
+    background: linear-gradient(135deg, #1fc8a3 0%, #0d9f88 100%);
+}
+
+.action-card:nth-child(3) {
+    background: linear-gradient(135deg, #9b6cf0 0%, #7c3aed 100%);
+}
+
+.action-card:nth-child(4) {
+    background: linear-gradient(135deg, #fb923c 0%, #ec4899 100%);
+}
+
+
+/* Icons */
+
+.action-card > i {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+
+    margin-bottom: 12px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.24);
+
+    color: white;
+}
+
+
+/* Text */
+
+.action-card div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.action-card strong {
+    color: white;
+
+    font-size: 13.5px;
+    font-weight: 650;
+}
+
+.action-card p,
+.action-card small {
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 11.5px;
+
+    line-height: 17px;
+
+    max-width: 155px;
+}
+
+
+/* Arrow */
+
+.action-card span {
+    position: absolute;
+
+    right: 17px;
+    bottom: 15px;
+
+    font-size: 18px;
+
+    color: white;
+
+    transition: transform 0.2s var(--ease);
+}
+
+
+/* Hover */
+
+.action-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-md);
+
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.action-card:hover span {
+    transform: translateX(3px);
+}
+
+
+/* =========================================================
+   SCHEDULE
+========================================================= */
+
+.Schedule {
+    margin-left: 285px;
+    margin-right: 35px;
+    margin-bottom: 20px;
+
+    min-height: 90px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border-soft);
+
+    border-radius: var(--r-lg);
+
+    padding: 20px 24px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* Doctor */
+
+.Schedule > strong {
+    font-size: 15px;
+    font-weight: 650;
+
+    color: var(--ink);
+
+    margin-right: auto;
+}
+
+
+/* Icons */
+
+.Schedule > i {
+    font-size: 15px;
+
+    color: var(--brand-500);
+}
+
+
+/* Date / time */
+
+.Schedule small {
+    color: var(--ink-soft);
+
+    font-size: 12px;
+
+    margin-left: -8px;
+}
+
+
+/* Button */
+
+.Schedule button {
+    margin-left: 12px;
+
+    padding: 10px 18px;
+
+    border: none;
+
+    border-radius: var(--r-sm);
+
+    background: var(--brand-900);
+
+    color: white;
+
+    font-family: var(--font-body);
+    font-size: 12px;
+
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition: 0.18s var(--ease);
+}
+
+.Schedule button:hover {
+    background: var(--brand-700);
+
+    transform: translateY(-1px);
+}
+
+
+/* Empty / no-appointment state */
+
+.Schedule small {
+    margin-left: 0;
+}
+
+
+/* Queue token badge next to the doctor name */
+
+.token-badge {
+    padding: 4px 10px;
+
+    border-radius: 999px;
+
+    background: var(--brand-100);
+
+    color: var(--brand-700);
+
+    font-size: 11.5px;
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+}
+
+
+/* Small status pill ("Upcoming" / "In Consultation") */
+
+.schedule-status {
+    padding: 4px 10px;
+
+    border-radius: 999px;
+
+    background: var(--bg);
+
+    color: var(--ink-soft);
+
+    font-size: 11px;
+    font-weight: 650;
+}
+
+
+/* Cancel button uses the danger color instead of the brand color */
+
+.Schedule button.danger-btn {
+    background: var(--surface);
+
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+}
+
+.Schedule button.danger-btn:hover {
+    background: var(--danger);
+
+    color: white;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   PATIENT DOWN
+========================================================= */
+
+.patientdown {
+    margin-left: 285px;
+    margin-right: 35px;
+
+    margin-bottom: 35px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+/* =========================================================
+   COMMON LOWER CARDS
+========================================================= */
+
+.oldprescript,
+.medicalhistory {
+    background: var(--surface);
+
+    border: 1px solid var(--border-soft);
+
+    border-radius: var(--r-lg);
+
+    padding: 22px;
+
+    min-height: 205px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* Titles */
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 16px;
+}
+
+.oldprescript > strong,
+.medicalhistory > strong,
+.card-head > strong {
+    display: block;
+
+    font-size: 15px;
+
+    font-weight: 650;
+
+    color: var(--ink);
+}
+
+.view-all {
+    font-size: 12px;
+    font-weight: 650;
+
+    color: var(--brand-500);
+
+    text-decoration: none;
+}
+
+.view-all:hover {
+    text-decoration: underline;
+}
+
+
+/* Edit medical records button */
+
+.edit-records-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+
+    background: var(--bg);
+    color: var(--brand-500);
+
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition: 0.18s var(--ease);
+}
+
+.edit-records-btn i {
+    font-size: 11px;
+}
+
+.edit-records-btn:hover {
+    background: var(--brand-100);
+    border-color: var(--brand-400);
+}
+
+.edit-records-btn.saving {
+    background: var(--brand-500);
+    border-color: var(--brand-500);
+    color: white;
+}
+
+
+/* =========================================================
+   PRESCRIPTION CARD
+========================================================= */
+
+.oldprescript {
+    position: relative;
+}
+
+/* =========================================================
+   MEDICAL RECORDS
+========================================================= */
+
+.medicalhistory {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Row */
+
+.medical-row {
+    min-height: 36px;
+
+    display: grid;
+
+    grid-template-columns: 28px 1.1fr 1fr;
+
+    align-items: center;
+
+    gap: 8px;
+
+    border-bottom: 1px solid var(--border-soft);
+}
+
+
+/* Last row */
+
+.medical-row:last-child {
+    border-bottom: none;
+}
+
+
+/* Medical icon */
+
+.medical-row > i {
+    font-size: 14px;
+
+    color: var(--brand-500);
+
+    text-align: center;
+}
+
+
+/* Medical title */
+
+.medical-row > strong {
+    font-size: 11.5px;
+
+    font-weight: 650;
+
+    color: var(--ink);
+}
+
+
+/* Medical value */
+
+.medical-row > small {
+    font-size: 11px;
+
+    color: var(--ink-soft);
+}
+
+.medical-row > small.editing {
+    display: flex;
+}
+
+.medical-edit-input {
+    width: 100%;
+    height: 26px;
+
+    padding: 0 8px;
+
+    border: 1px solid var(--brand-400);
+    border-radius: 6px;
+
+    background: var(--surface);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--ink);
+
+    outline: none;
+}
+
+.medical-edit-input:focus {
+    box-shadow: 0 0 0 3px var(--brand-100);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .quick-action {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .Schedule {
+        margin-left: 285px;
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .sidepanel {
+        width: 210px;
+    }
+
+    .panel,
+    .appointment,
+    .quick-action {
+        margin-left: 210px;
+    }
+
+    .patientdown {
+        margin-left: 245px;
+    }
+
+    .Schedule {
+        margin-left: 245px;
+    }
+
+    .progressbar {
+        overflow-x: auto;
+        min-width: 700px;
+    }
+
+    .quick-action {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .patientdown {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .sidepanel {
+        width: 68px;
+        padding: 24px 8px;
+    }
+
+    .logo {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .logo::first-letter {
+        font-size: 22px;
+    }
+
+    .sidepanel a span {
+        display: none;
+    }
+
+    .sidepanel a {
+        justify-content: center;
+    }
+
+    .panel,
+    .appointment,
+    .quick-action {
+        margin-left: 68px;
+    }
+
+    .Schedule,
+    .patientdown {
+        margin-left: 100px;
+        margin-right: 20px;
+    }
+
+    .greeting h3 {
+        font-size: 20px;
+    }
+
+    .quick-action {
+        grid-template-columns: 1fr;
+    }
+
+    .Schedule {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ================= BOOK APPOINTMENT MODAL ================= */
+
+.appointment-modal {
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(4, 38, 43, 0.5);
+    backdrop-filter: blur(6px);
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1000;
+}
+
+
+.appointment-modal.active {
+    display: flex;
+}
+
+
+.appointment-box {
+    width: 400px;
+
+    background: var(--surface);
+
+    padding: 32px;
+
+    border-radius: var(--r-lg);
+
+    position: relative;
+
+    box-shadow: var(--shadow-lg);
+
+    animation: modalAppear 0.25s var(--ease);
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+.appointment-box h2 {
+    margin-bottom: 20px;
+
+    color: var(--ink);
+    font-size: 21px;
+}
+
+
+.close-btn {
+    position: absolute;
+
+    top: 14px;
+    right: 16px;
+
+    width: 32px;
+    height: 32px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: var(--bg);
+    color: var(--muted);
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: 0.18s var(--ease);
+}
+
+.close-btn:hover {
+    color: var(--brand-900);
+    background: var(--brand-100);
+    transform: rotate(90deg);
+}
+
+
+#appointmentForm {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+
+#appointmentForm input,
+#appointmentForm select {
+    height: 44px;
+
+    padding: 0 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-sm);
+
+    background: var(--bg);
+
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    color: var(--ink);
+
+    outline: none;
+
+    transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+#appointmentForm select {
+    cursor: pointer;
+}
+
+#appointmentForm input:focus,
+#appointmentForm select:focus {
+    border-color: var(--brand-400);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(20, 194, 180, 0.14);
+}
+
+
+.book-btn {
+    height: 46px;
+
+    border: none;
+
+    border-radius: var(--r-sm);
+
+    background: linear-gradient(135deg, var(--brand-700), var(--brand-900));
+
+    color: white;
+
+    font-family: var(--font-body);
+    font-size: 14.5px;
+
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+
+.book-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(4, 38, 43, 0.25);
+}
+
+
+#appointmentError {
+    color: #d33;
+
+    font-size: 12.5px;
+
+    margin: 0;
+
+    min-height: 14px;
+}
+
+
+/* =========================================================
+   ADDITIONS — doctor hours hint, prescriptions list
+========================================================= */
+
+.avail-hint {
+    display: block;
+    margin: -4px 0 8px;
+    font-size: 12px;
+    color: var(--brand-700, #29348f);
+}
+
+.avail-hint:empty {
+    display: none;
+}
+
+.rx-empty {
+    margin: 14px 0 4px;
+    font-size: 13px;
+    color: #8a8db3;
+}
+
+.rx-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e7e8f5;
+    border-radius: 10px;
+    background: #fff;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.rx-item:hover {
+    border-color: #5b6cf8;
+    background: #f2f3fe;
+}
+
+.rx-item strong {
+    font-size: 13px;
+    color: #14163a;
+}
+
+.rx-item small {
+    grid-column: 1;
+    font-size: 11.5px;
+    color: #8a8db3;
+}
+
+.rx-item span {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    font-size: 12px;
+    font-weight: 650;
+    color: #4759f5;
+}
+
+/* Features that are not built yet: visibly inactive instead of a dead link */
+.coming-soon {
+    opacity: .55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.soon-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #eef0fb;
+    color: #4a52a3;
+    vertical-align: middle;
+    font-style: normal;
+}
