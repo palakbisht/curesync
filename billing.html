@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CureSync — Billing &amp; Fees</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hms.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-allow="admin,receptionist">
+<div class="layout">
+    <div class="sidepanel">
+        <h1 class="logo">✚ CureSync</h1>
+        <a href="dashboard.html" class="nav-items"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a href="patient.html" class="nav-items"><i class="fa-solid fa-users"></i><span>Patient</span></a>
+        <a href="doctor.html" class="nav-items"><i class="fa-solid fa-stethoscope"></i><span>Doctor</span></a>
+        <a href="beds.html" class="nav-items"><i class="fa-solid fa-bed"></i><span>Beds &amp; Wards</span></a>
+        <a href="staff.html" class="nav-items"><i class="fa-solid fa-user-nurse"></i><span>Staff</span></a>
+        <a href="billing.html" class="nav-items"><i class="fa-solid fa-file-invoice-dollar"></i><span>Billing &amp; Fees</span></a>
+    </div>
+    <div class="page hms">
+        <h2>Billing &amp; Fees</h2>
+        <p class="sub">Consultation fees, bed charges, bills, payments and receipts.</p>
+        <div class="tabs" id="tabs">
+            <button class="tab on" data-p="pNew">New bill</button>
+            <button class="tab" data-p="pBills">Bills</button>
+            <button class="tab" data-p="pFees">Fees</button>
+            <button class="tab" data-p="pSum">Summary</button>
+        </div>
+
+        <div class="pane on" id="pNew">
+            <div class="box">
+                <h3>Patient</h3>
+                <div class="row" style="margin-top:0">
+                    <input id="bPatient" list="patList" placeholder="Patient name" autocomplete="off">
+                    <datalist id="patList"></datalist>
+                    <select id="bDoctor"></select>
+                    <button class="hbtn alt" id="bAuto">Auto-add charges</button>
+                    <button class="hbtn alt" id="bConsult">+ Consultation fee</button>
+                </div>
+                <div id="bNotes"></div>
+            </div>
+            <div class="box">
+                <h3>Items <em id="bCount"></em></h3>
+                <div class="scroll"><table class="t"><thead><tr><th>Description</th><th style="width:90px">Qty</th><th style="width:130px">Rate (₹)</th><th style="width:130px">Amount</th><th></th></tr></thead><tbody id="bItems"></tbody></table></div>
+                <div class="row">
+                    <input id="iDesc" placeholder="Item, e.g. Blood test, Medicine" style="min-width:240px">
+                    <input id="iQty" type="number" min="1" value="1" style="width:80px">
+                    <input id="iRate" type="number" min="0" placeholder="Rate ₹" style="width:120px">
+                    <button class="hbtn alt" id="iAdd">Add item</button>
+                </div>
+            </div>
+            <div class="box">
+                <h3>Total</h3>
+                <p class="pinfo">Subtotal: <b id="tSub">₹0</b></p>
+                <div class="row" style="margin-top:0">
+                    <label>Discount ₹ <input id="bDisc" type="number" min="0" value="0" style="width:110px"></label>
+                    <span class="pinfo" style="margin:0">Total: <b id="tTotal">₹0</b></span>
+                </div>
+                <div class="row">
+                    <label>Paid now ₹ <input id="bPay" type="number" min="0" value="0" style="width:120px"></label>
+                    <select id="bMode"></select>
+                    <button class="hbtn" id="bCreate">Create bill</button>
+                    <button class="hbtn alt" id="bReset">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="pane" id="pBills">
+            <div class="box">
+                <div class="row" style="margin-top:0">
+                    <span id="chips"></span>
+                    <input type="search" id="bSearch" placeholder="Search patient or bill no.">
+                </div>
+                <div class="scroll"><table class="t"><thead><tr><th>Bill</th><th>Patient</th><th>Date</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody id="bBody"></tbody></table></div>
+                <p class="sub" id="bHint" style="margin:12px 0 0" hidden>Refunds and voiding a bill need an admin login. Bills are never deleted, so the record stays complete.</p>
+            </div>
+            <div class="box" id="payBox" hidden>
+                <h3 id="payTitle">Record payment</h3>
+                <div class="row" style="margin-top:0">
+                    <label>Amount ₹ <input id="payAmt" type="number" min="1" style="width:130px"></label>
+                    <select id="payMode"></select>
+                    <input id="payNote" placeholder="Reason for refund" hidden style="min-width:220px">
+                    <button class="hbtn" id="payGo">Record payment</button>
+                    <button class="hbtn alt" id="payCancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="pane" id="pFees">
+            <div class="box">
+                <h3>Consultation fees</h3>
+                <div class="row" style="margin-top:0">
+                    <label>Default fee ₹ <input id="fDefault" type="number" min="0" style="width:120px"></label>
+                    <span class="sub" style="margin:0">Used for any doctor without their own fee.</span>
+                </div>
+                <div class="scroll" style="margin-top:12px"><table class="t"><thead><tr><th>Doctor</th><th style="width:180px">Fee ₹</th></tr></thead><tbody id="fBody"></tbody></table></div>
+                <div class="row"><button class="hbtn" id="fSave">Save fees</button></div>
+            </div>
+            <div class="box">
+                <h3>Bed charges per day <em><a href="beds.html">change on Beds &amp; Wards</a></em></h3>
+                <div class="scroll"><table class="t"><thead><tr><th>Ward</th><th>Type</th><th>Charge per day</th></tr></thead><tbody id="wBody"></tbody></table></div>
+            </div>
+        </div>
+
+        <div class="pane" id="pSum">
+            <div class="stats" id="sStats"></div>
+            <div class="box"><h3>Collections, last 7 days</h3>
+                <div class="scroll"><table class="t"><thead><tr><th>Date</th><th>Payments</th><th>Collected</th></tr></thead><tbody id="sDays"></tbody></table></div></div>
+            <div class="box"><h3>Outstanding dues</h3>
+                <div class="scroll"><table class="t"><thead><tr><th>Bill</th><th>Patient</th><th>Billed on</th><th>Due</th></tr></thead><tbody id="sDue"></tbody></table></div></div>
+        </div>
+    </div>
+</div>
+<script src="db.js"></script>
+<script src="auth.js"></script>
+<script src="billing.js"></script>
+</body>
+</html>
