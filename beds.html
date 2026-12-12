@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CureSync — Beds &amp; Wards</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hms.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-allow="admin,receptionist">
+<div class="layout">
+    <div class="sidepanel">
+        <h1 class="logo">✚ CureSync</h1>
+        <a href="dashboard.html" class="nav-items"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a href="patient.html" class="nav-items"><i class="fa-solid fa-users"></i><span>Patient</span></a>
+        <a href="doctor.html" class="nav-items"><i class="fa-solid fa-stethoscope"></i><span>Doctor</span></a>
+        <a href="beds.html" class="nav-items"><i class="fa-solid fa-bed"></i><span>Beds &amp; Wards</span></a>
+        <a href="staff.html" class="nav-items"><i class="fa-solid fa-user-nurse"></i><span>Staff</span></a>
+        <a href="billing.html" class="nav-items"><i class="fa-solid fa-file-invoice-dollar"></i><span>Billing &amp; Fees</span></a>
+    </div>
+    <div class="page hms">
+        <h2>Bed &amp; Ward Management</h2>
+        <p class="sub">Live availability. Select a bed to admit, reserve, discharge, transfer or update it. Open this page in two tabs and changes sync instantly.</p>
+
+        <div id="alerts" aria-live="polite"></div>
+        <div class="stats" id="stats"></div>
+
+        <div class="box legend">
+            <span><i class="fa-solid fa-bed lg-available"></i> Available</span>
+            <span><i class="fa-solid fa-user-injured lg-occupied"></i> Occupied</span>
+            <span><i class="fa-solid fa-bookmark lg-reserved"></i> Reserved</span>
+            <span><i class="fa-solid fa-broom lg-cleaning"></i> Cleaning</span>
+            <span><i class="fa-solid fa-wrench lg-maintenance"></i> Maintenance</span>
+        </div>
+
+        <div class="box toolbar">
+            <div class="row" style="margin-top:0">
+                <input id="q" type="search" placeholder="Search bed, patient or doctor" aria-label="Search beds">
+                <select id="fward" aria-label="Filter by ward"></select>
+                <button class="hbtn alt" data-a="showaddward" type="button"><i class="fa-solid fa-plus"></i> Add ward</button>
+            </div>
+            <div class="row" id="chips"></div>
+        </div>
+
+        <div class="box" id="wardForm" hidden>
+            <h3><span>New ward</span></h3>
+            <div class="row">
+                <input id="wname" placeholder="Ward name" maxlength="30" aria-label="Ward name">
+                <input id="wtype" placeholder="Type (e.g. Surgical)" maxlength="30" aria-label="Ward type">
+                <input id="wfloor" placeholder="Floor" maxlength="10" size="8" aria-label="Floor">
+                <input id="wcount" type="number" min="0" max="50" value="4" aria-label="Number of beds" title="Number of beds">
+                <input id="wrate" type="number" min="0" placeholder="₹ per day" aria-label="Charge per day">
+                <button class="hbtn" data-a="addward" type="button">Create ward</button>
+                <button class="hbtn alt" data-a="hideaddward" type="button">Cancel</button>
+            </div>
+        </div>
+
+        <div id="wards"></div>
+
+        <div class="box" id="panel" aria-live="polite">
+            <h3>Selected bed</h3>
+            <p class="sub" id="panelMsg">Select a bed above to see its details and actions.</p>
+            <div id="panelBody"></div>
+        </div>
+
+        <div class="box">
+            <h3><span>Admission history</span><em><button class="hbtn alt sm" data-a="export" type="button"><i class="fa-solid fa-file-csv"></i> Export CSV</button></em></h3>
+            <div class="row" style="margin:0 0 12px"><input id="hq" type="search" placeholder="Filter by patient, ward, bed or doctor" aria-label="Filter history"></div>
+            <div class="scroll"><table class="t"><thead><tr><th>Patient</th><th>Ward / Bed</th><th>Doctor</th><th>Reason</th><th>Admitted</th><th>Discharged</th><th>Stay</th><th>Outcome</th><th>By</th></tr></thead><tbody id="hist"></tbody></table></div>
+            <div class="row"><button class="hbtn alt sm" data-a="more" type="button" id="moreBtn" hidden>Show more</button></div>
+        </div>
+
+        <div class="box">
+            <h3><span>Transfer log</span></h3>
+            <div class="scroll"><table class="t"><thead><tr><th>Time</th><th>Patient</th><th>From</th><th>To</th><th>Reason</th><th>By</th></tr></thead><tbody id="tlog"></tbody></table></div>
+        </div>
+    </div>
+</div>
+<script src="db.js"></script>
+<script src="auth.js"></script>
+<script src="beds.js"></script>
+</body>
+</html>
