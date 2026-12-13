@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap');
+:root{--display-ink:#171b3b;--display-brand:#29348f;--display-accent:#4759f5;--display-bg:#f5f6fc;--display-line:#e4e8f2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--display-bg);color:var(--display-ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,48px);background:#fff;border-bottom:1px solid var(--display-line);gap:16px;flex-wrap:wrap;box-shadow:0 4px 18px rgba(20,43,59,.04)}
+.logo{font:800 26px Sora,sans-serif;margin:0;color:var(--display-brand)}.clock{font:700 25px Sora,sans-serif;color:var(--display-brand)}
+h2.title{font:800 clamp(28px,4vw,42px) Sora,sans-serif;text-align:center;margin:34px 0 6px;color:var(--display-ink)}.sub{text-align:center;color:#607887;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;max-width:1320px;margin:0 auto;padding:0 26px 42px}
+.card{background:#fff;border:1px solid var(--display-line);border-radius:20px;padding:26px;text-align:center;box-shadow:0 10px 28px rgba(20,43,59,.06)}.card h3{margin:0;font:700 21px Sora,sans-serif;color:var(--display-ink)}.card .sp{color:#718795;margin:4px 0 18px}
+.lab{font-size:12px;color:#718795;letter-spacing:.08em;text-transform:uppercase}.now{font:800 clamp(54px,8vw,82px)/1.05 Sora,sans-serif;color:var(--display-accent);margin:6px 0 14px}.now.none{color:#9aaeb7}.next{font:700 24px Sora,sans-serif;color:var(--display-brand)}
+.meta{display:flex;justify-content:space-around;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--display-line);color:#718795;font-size:13px}.meta b{display:block;color:var(--display-ink);font-size:19px}
+.flash{animation:fl 1.2s ease-out}@keyframes fl{0%{background:#e4e7fd}100%{background:#fff}}footer{text-align:center;color:#718795;font-size:13px;padding:0 20px 24px}
+button{font:inherit;background:var(--display-brand);color:#fff;border:0;border-radius:10px;padding:9px 15px;cursor:pointer;font-weight:600}button:hover{background:#202a78}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+
+/* Token board now shares the CureSync dashboard palette. */
+header{box-shadow:0 6px 24px rgba(20,22,58,.06)}
+.card{border-radius:18px;border-color:#e7e8f5;box-shadow:0 12px 30px rgba(20,22,58,.07)}
+.now{letter-spacing:-2px}
+.next{color:#29348f}
+.grid{max-width:1380px}
