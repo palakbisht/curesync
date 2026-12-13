@@ -1,0 +1,33 @@
+/* Shared, non-visual-breaking polish for every page. Page layouts come from each page's own CSS. */
+#root { display: contents; }
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+::selection { background: #e4e7fd; color: #0e1330; }
+
+/* Consistent product finish across React-mounted pages */
+:focus-visible{outline:3px solid rgba(37,167,141,.35);outline-offset:2px}
+button,a,input,select,textarea{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+
+/* CureSync product-wide refinement: consistent spacing, surfaces and focus states. */
+:root{--cs-ink:#171b3b;--cs-muted:#707796;--cs-line:#e4e8f2;--cs-surface:#fff;--cs-brand:#3446b8;--cs-accent:#5266ed}
+body{color:var(--cs-ink);background:#f5f7fc}
+button,a,input,select,textarea{font-family:inherit}
+button{font-weight:600}
+input,select,textarea{border-radius:10px}
+.layout{background:#f5f7fc}
+.sidepanel{box-shadow:8px 0 28px rgba(18,25,70,.08)}
+.sidepanel .logo{letter-spacing:-.5px}
+.nav-items{transition:background .18s ease,transform .18s ease}
+.nav-items.active{box-shadow:0 8px 20px rgba(71,89,245,.22)}
+.page{min-width:0}
+.page .header,.dashboard-heading{border-color:var(--cs-line)}
+.dashboard-heading strong{letter-spacing:-.5px}
+.page .box,.Todayappointment,.PatientNum,.doctor,.hms .box,.card,.Schedule,.oldprescript,.medicalhistory{border-radius:16px}
+.page .box,.Todayappointment,.PatientNum,.doctor{box-shadow:0 8px 24px rgba(24,32,76,.055)}
+.hms{max-width:1440px}
+.hms .box{border-color:var(--cs-line);box-shadow:0 8px 24px rgba(24,32,76,.055)}
+.hms h2{letter-spacing:-.6px}
+.hms input:focus,.hms select:focus,.hms textarea:focus{border-color:var(--cs-accent);box-shadow:0 0 0 3px rgba(82,102,237,.13)}
+.appointment-qr-panel{background:#f6f8ff;border-color:#e1e6f6;box-shadow:0 6px 18px rgba(20,30,75,.04)}
+.appointment-qr{box-shadow:0 4px 14px rgba(20,30,75,.07)}
+@media(max-width:760px){.hms{padding:18px 14px 34px}.page{min-width:0}}
